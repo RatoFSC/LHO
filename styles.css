@@ -7218,7 +7218,12 @@ button.lh-model-badge--interactive:focus-visible {
 	line-height: 1.4;
 }
 
-/* プレビュー＆既知ノード初期チェックモーダル */
+/* プレビュー＆ノード別初期ステータス設定モーダル (ver 1.3.1 刷新) */
+.lh-regen-modal.lh-lecture-preview-modal {
+	max-width: 720px;
+	width: 94vw;
+}
+
 .lh-lecture-large-warn-banner {
 	display: flex;
 	align-items: flex-start;
@@ -7244,18 +7249,18 @@ button.lh-model-badge--interactive:focus-visible {
 	margin-bottom: 10px;
 }
 
-.lh-lecture-known-bar {
+.lh-lecture-status-bar {
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
-	padding: 8px 10px;
+	gap: 7px;
+	padding: 9px 11px;
 	margin-bottom: 10px;
 	background-color: var(--background-secondary);
-	border: 1px solid var(--interactive-accent);
+	border: 1px solid var(--background-modifier-border);
 	border-radius: var(--radius-m);
 }
 
-.lh-lecture-known-top {
+.lh-lecture-status-bar-top {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -7268,6 +7273,7 @@ button.lh-model-badge--interactive:focus-visible {
 	align-items: center;
 	gap: 6px;
 	color: var(--interactive-accent);
+	min-width: 0;
 }
 
 .lh-lecture-known-title {
@@ -7276,26 +7282,47 @@ button.lh-model-badge--interactive:focus-visible {
 	color: var(--text-normal);
 }
 
-.lh-lecture-known-controls {
-	display: inline-flex;
+.lh-lecture-reset-btn {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+.lh-lecture-status-breakdown {
+	display: flex;
 	align-items: center;
 	gap: 6px;
+	flex-wrap: wrap;
 }
 
-.lh-lecture-known-count {
+.lh-lecture-count-pill {
+	display: inline-flex;
+	align-items: center;
 	font-size: 11px;
-	font-weight: 600;
-	padding: 1px 7px;
+	font-weight: 700;
+	padding: 2px 9px;
 	border-radius: 999px;
-	color: var(--text-muted);
-	background-color: var(--background-primary);
 	border: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary);
 	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 }
 
-.lh-lecture-known-count--active {
+.lh-lecture-count-pill--mastered {
 	color: var(--color-green, #16a34a);
 	border-color: var(--color-green, #16a34a);
+	background-color: rgba(var(--color-green-rgb, 34, 197, 94), 0.12);
+}
+
+.lh-lecture-count-pill--learning {
+	color: var(--color-blue, #3b82f6);
+	border-color: var(--color-blue, #3b82f6);
+	background-color: rgba(var(--color-blue-rgb, 59, 130, 246), 0.12);
+}
+
+.lh-lecture-count-pill--unstarted {
+	color: var(--text-muted);
+	border-color: var(--background-modifier-border);
+	background-color: var(--background-primary);
 }
 
 .lh-lecture-known-hint {
@@ -7304,73 +7331,240 @@ button.lh-model-badge--interactive:focus-visible {
 	line-height: 1.4;
 }
 
-.lh-lecture-known-mode-row {
+/* Level見出し横並び＆Level一括切替ボタン */
+.lh-lecture-level-heading-row {
 	display: flex;
 	align-items: center;
-	gap: 6px;
+	justify-content: space-between;
+	gap: 8px;
 	flex-wrap: wrap;
+	padding: 4px;
 }
 
-.lh-lecture-known-mode-label {
-	font-size: 11px;
+.lh-lecture-level-heading-title {
+	min-width: 0;
+	word-break: break-word;
+}
+
+.lh-lecture-level-protected-note {
+	font-size: 10.5px;
 	font-weight: 600;
 	color: var(--text-muted);
-}
-
-.lh-lecture-known-mode-btn--active-mastered {
-	color: var(--color-green, #16a34a);
-	border-color: var(--color-green, #16a34a);
-	background-color: var(--background-primary-alt);
-	font-weight: 700;
-}
-
-.lh-lecture-known-mode-btn--active-learning {
-	color: var(--color-orange, #d97706);
-	border-color: var(--color-orange, #d97706);
-	background-color: var(--background-primary-alt);
-	font-weight: 700;
-}
-
-.lh-lecture-check-item--mastered {
-	border-color: var(--color-green, #16a34a);
-	background-color: var(--background-primary-alt);
-}
-
-.lh-lecture-check-item--learning {
-	border-color: var(--color-orange, #d97706);
-	background-color: var(--background-primary-alt);
-}
-
-.lh-lecture-check-label {
-	display: inline-flex;
-	align-items: center;
-	gap: 7px;
-	min-width: 0;
-	cursor: pointer;
-}
-
-.lh-lecture-checkbox {
-	margin: 0;
-	cursor: pointer;
-	accent-color: var(--interactive-accent);
+	white-space: nowrap;
 	flex-shrink: 0;
 }
 
-button.lh-lecture-status-toggle-pill {
-	height: auto;
-	cursor: pointer;
-	box-shadow: none;
+.lh-lecture-level-bulk-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	flex-shrink: 0;
 }
 
-button.lh-lecture-status-toggle-pill:hover:not(:disabled) {
-	filter: brightness(0.95);
+.lh-lecture-level-bulk-label {
+	font-size: 10.5px;
+	font-weight: 600;
+	color: var(--text-muted);
+	white-space: nowrap;
+}
+
+.lh-lecture-level-bulk-seg {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	overflow: hidden;
+	background-color: var(--background-primary);
+	flex-shrink: 0;
+}
+
+button.lh-lecture-bulk-btn {
+	height: auto;
+	margin: 0;
+	padding: 2px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--text-muted);
+	background-color: transparent;
+	border: none;
+	border-right: 1px solid var(--background-modifier-border);
+	border-radius: 0;
+	box-shadow: none;
+	cursor: pointer;
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+button.lh-lecture-bulk-btn:last-child {
+	border-right: none;
+}
+
+button.lh-lecture-bulk-btn:hover:not(:disabled) {
+	color: var(--text-normal);
+	background-color: var(--background-modifier-hover);
+}
+
+button.lh-lecture-bulk-btn.lh-lecture-bulk-btn--active-unstarted {
+	color: var(--text-normal);
+	background-color: var(--background-modifier-border);
+	font-weight: 700;
+}
+
+button.lh-lecture-bulk-btn.lh-lecture-bulk-btn--active-learning {
+	color: var(--color-blue, #3b82f6);
+	background-color: rgba(var(--color-blue-rgb, 59, 130, 246), 0.16);
+	font-weight: 700;
+}
+
+button.lh-lecture-bulk-btn.lh-lecture-bulk-btn--active-mastered {
+	color: var(--color-green, #16a34a);
+	background-color: rgba(var(--color-green-rgb, 34, 197, 94), 0.16);
+	font-weight: 700;
+}
+
+/* 新規ノード行＋3択セグメントボタン */
+.lh-lecture-node-item {
+	gap: 4px;
+	padding: 7px 9px;
+	transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.lh-lecture-node-item--unstarted {
+	border-left: 3px solid var(--background-modifier-border-hover, var(--text-faint));
+}
+
+.lh-lecture-node-item--learning {
+	border-color: rgba(var(--color-blue-rgb, 59, 130, 246), 0.45);
+	border-left: 3px solid var(--color-blue, #3b82f6);
+	background-color: var(--background-primary-alt);
+}
+
+.lh-lecture-node-item--mastered {
+	border-color: rgba(var(--color-green-rgb, 34, 197, 94), 0.45);
+	border-left: 3px solid var(--color-green, #16a34a);
+	background-color: var(--background-primary-alt);
+}
+
+.lh-lecture-node-item-top {
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.lh-lecture-node-title-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex: 1 1 200px;
+	min-width: 0;
+	flex-wrap: wrap;
+}
+
+.lh-lecture-status-seg {
+	display: inline-flex;
+	align-items: stretch;
+	flex-shrink: 0;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	overflow: hidden;
+	background-color: var(--background-primary);
+}
+
+button.lh-lecture-seg-btn {
+	height: auto;
+	margin: 0;
+	padding: 3px 9px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--text-muted);
+	background-color: transparent;
+	border: none;
+	border-right: 1px solid var(--background-modifier-border);
+	border-radius: 0;
+	box-shadow: none;
+	cursor: pointer;
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+button.lh-lecture-seg-btn:last-child {
+	border-right: none;
+}
+
+button.lh-lecture-seg-btn:hover:not(:disabled) {
+	color: var(--text-normal);
+	background-color: var(--background-modifier-hover);
+}
+
+button.lh-lecture-seg-btn:focus-visible,
+button.lh-lecture-bulk-btn:focus-visible {
+	outline: none;
+	box-shadow: inset 0 0 0 1.5px var(--interactive-accent);
+}
+
+button.lh-lecture-seg-btn.lh-lecture-seg-btn--active-unstarted {
+	color: var(--text-normal);
+	background-color: var(--background-modifier-border);
+	font-weight: 700;
+}
+
+button.lh-lecture-seg-btn.lh-lecture-seg-btn--active-learning {
+	color: var(--color-blue, #3b82f6);
+	background-color: rgba(var(--color-blue-rgb, 59, 130, 246), 0.18);
+	font-weight: 700;
+}
+
+button.lh-lecture-seg-btn.lh-lecture-seg-btn--active-mastered {
+	color: var(--color-green, #16a34a);
+	background-color: rgba(var(--color-green-rgb, 34, 197, 94), 0.18);
+	font-weight: 700;
 }
 
 .lh-lecture-item-summary {
 	font-size: 11.5px;
 	color: var(--text-muted);
 	line-height: 1.4;
-	padding-left: 21px;
+}
+
+/* 既存保護ノード（変更不可） */
+.lh-lecture-protected-item {
+	background-color: var(--background-primary-alt);
+	opacity: 0.94;
+}
+
+.lh-lecture-existing-status-badge {
+	font-size: 10px;
+	font-weight: 700;
+	padding: 1px 7px;
+	border-radius: 999px;
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary);
+	white-space: nowrap;
+}
+
+.lh-lecture-existing-status-badge--mastered {
+	color: var(--color-green, #16a34a);
+	border-color: var(--color-green, #16a34a);
+	background-color: rgba(var(--color-green-rgb, 34, 197, 94), 0.12);
+}
+
+.lh-lecture-existing-status-badge--learning {
+	color: var(--color-blue, #3b82f6);
+	border-color: var(--color-blue, #3b82f6);
+	background-color: rgba(var(--color-blue-rgb, 59, 130, 246), 0.12);
+}
+
+.lh-lecture-existing-status-badge--unstarted {
+	color: var(--text-muted);
+	border-color: var(--background-modifier-border);
+}
+
+.lh-lecture-protected-lock-badge {
+	white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------
